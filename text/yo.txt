@@ -1,0 +1,25 @@
+Of course! That's a great idea, as it makes the program much more flexible for handling large amounts of text.
+
+We'll modify the program so that instead of passing the text directly, you pass the path to a .txt file as the command-line argument. The program will then read the contents of that file and type it out.
+
+The Cargo.toml file doesn't need to change. We only need to edit src/main.rs to handle file reading.
+
+Here is the updated code for your src/main.rs file.
+
+Summary of Key Changes:
+
+    Args Struct: The text_to_type: String field has been replaced with file_path: String. clap will now expect a file path as the main argument.
+
+    Import std::fs: I added use std::fs; to give us access to file handling functions from Rust's standard library.
+
+    Updated main Function:
+
+        The function signature is now fn main() -> Result<(), Box<dyn std::error::Error>>. This is the standard way in Rust to write a main function that might encounter errors (like a file not being found).
+
+        The line let text_content = fs::read_to_string(&args.file_path)?; is the core of the new logic. It reads the file and stores its content.
+
+        If the file doesn't exist or can't be opened, the ? at the end will automatically stop the program and print a helpful error message (e.g., "Error: The system cannot find the file specified").
+
+    Updated Comments: I've updated the instructions at the top of the file to reflect the new way of running the program.
+
+Now you can compile it once, and then run it with any .txt file you want without ever needing to recompile.
